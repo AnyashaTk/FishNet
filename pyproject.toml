@@ -1,0 +1,12 @@
+[project]
+name = "fishnet"
+version = "0.1.0"
+description = "Educational trajectory classification workshop"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "numpy>=2,<3",
+    "pandas>=2.2,<3",
+    "scikit-learn>=1.6,<2",
+    "joblib>=1.4,<2",
+]
