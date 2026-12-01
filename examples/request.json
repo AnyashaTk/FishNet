@@ -1,0 +1,7 @@
+{
+  "threshold": 0.5,
+  "points": [
+    {"ship": 1, "record": 1, "time": "00:00:00", "latitude": 0.0, "longitude": 0.0, "course": 90, "velocity": 2.0},
+    {"ship": 1, "record": 1, "time": "00:10:00", "latitude": 0.001, "longitude": 0.01, "course": 90, "velocity": 2.1}
+  ]
+}
