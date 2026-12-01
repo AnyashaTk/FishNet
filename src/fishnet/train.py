@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import tomllib
 from pathlib import Path
 
 import joblib
@@ -55,8 +56,11 @@ def main():
     parser.add_argument("--input", default="data/sample.csv")
     parser.add_argument("--model", default="artifacts/model.joblib")
     parser.add_argument("--metrics", default="artifacts/metrics.json")
+    parser.add_argument("--config", default="configs/baseline.toml")
     args = parser.parse_args()
-    print(json.dumps(train(args.input, args.model, args.metrics), indent=2))
+    with open(args.config, "rb") as file:
+        config = tomllib.load(file)["training"]
+    print(json.dumps(train(args.input, args.model, args.metrics, **config), indent=2))
 
 
 if __name__ == "__main__":
