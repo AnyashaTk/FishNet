@@ -22,3 +22,11 @@ uv run python -m fishnet.predict
 ```
 
 Требуется локальный `data/sample.csv`. Код не повторяет исходную модель: обучение в старых ноутбуках отсутствует.
+
+## Проверки
+
+```bash
+uv run ruff check .
+uv run ruff format --check .
+uv run pytest
+```
