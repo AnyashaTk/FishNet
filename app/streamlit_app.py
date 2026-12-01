@@ -1,5 +1,6 @@
 """Run from the repository root: uv run streamlit run app/streamlit_app.py."""
 
+import math
 from pathlib import Path
 
 import altair as alt
@@ -51,7 +52,13 @@ if result.prediction:
     st.warning("Обнаружены признаки рыболовной активности")
 else:
     st.info("При выбранном пороге активность не обнаружена")
-chart_data = subset.assign(point_order=range(len(subset)))
+# Keep feature extraction on the complete group; thin only the chart for very long trajectories.
+stride = max(1, math.ceil(len(subset) / 4000))
+chart_data = subset.assign(point_order=range(len(subset))).iloc[::stride].copy()
+if chart_data.index[-1] != subset.index[-1]:
+    chart_data = pd.concat([chart_data, subset.assign(point_order=range(len(subset))).tail(1)])
+if stride > 1:
+    st.caption(f"График прорежен: {len(chart_data)} точек. Модель использует все {len(subset)}.")
 line = alt.Chart(chart_data).mark_line(point=True).encode(
     x=alt.X("longitude:Q", title="longitude (исходные единицы)", scale=alt.Scale(zero=False)),
     y=alt.Y("latitude:Q", title="latitude (исходные единицы)", scale=alt.Scale(zero=False)),

@@ -6,3 +6,10 @@ services:
     volumes:
       - ./data:/app/data:ro
       - ./artifacts:/app/artifacts:ro
+  train:
+    profiles: ["tools"]
+    build: .
+    command: ["python", "-m", "fishnet.train"]
+    volumes:
+      - ./data:/app/data:ro
+      - ./artifacts:/app/artifacts

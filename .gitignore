@@ -15,3 +15,7 @@ __pycache__/
 *.pkl
 *.pd
 .DS_Store
+
+*.egg-info/
+build/
+dist/
