@@ -12,7 +12,9 @@ from fishnet.preprocessing import TARGET, prepare_points
 
 st.set_page_config(page_title="FishNet", page_icon="🐟", layout="wide")
 st.title("FishNet · траектории судов")
-st.caption("Учебная модель. Рыболовная активность ≠ доказанное нарушение. Координаты в исходных единицах.")
+st.caption(
+    "Учебная модель. Рыболовная активность ≠ доказанное нарушение. Координаты в исходных единицах."
+)
 
 
 @st.cache_resource
@@ -38,7 +40,9 @@ except (ValueError, OSError, KeyError) as exc:
 
 keys = points[["ship", "record"]].drop_duplicates().itertuples(index=False, name=None)
 keys = list(keys)
-ship, record = st.selectbox("Траектория", keys, format_func=lambda key: f"Судно {key[0]} · запись {key[1]}")
+ship, record = st.selectbox(
+    "Траектория", keys, format_func=lambda key: f"Судно {key[0]} · запись {key[1]}"
+)
 subset = points[(points.ship == ship) & (points.record == record)]
 threshold = st.slider("Порог классификации", 0.0, 1.0, float(bundle["threshold"]), 0.05)
 result = predict(subset, bundle, threshold).iloc[0]
@@ -59,13 +63,21 @@ if chart_data.index[-1] != subset.index[-1]:
     chart_data = pd.concat([chart_data, subset.assign(point_order=range(len(subset))).tail(1)])
 if stride > 1:
     st.caption(f"График прорежен: {len(chart_data)} точек. Модель использует все {len(subset)}.")
-line = alt.Chart(chart_data).mark_line(point=True).encode(
-    x=alt.X("longitude:Q", title="longitude (исходные единицы)", scale=alt.Scale(zero=False)),
-    y=alt.Y("latitude:Q", title="latitude (исходные единицы)", scale=alt.Scale(zero=False)),
-    order="point_order:Q", tooltip=["time:N", "velocity:Q", "course:Q"],
-).properties(height=380)
+line = (
+    alt.Chart(chart_data)
+    .mark_line(point=True)
+    .encode(
+        x=alt.X("longitude:Q", title="longitude (исходные единицы)", scale=alt.Scale(zero=False)),
+        y=alt.Y("latitude:Q", title="latitude (исходные единицы)", scale=alt.Scale(zero=False)),
+        order="point_order:Q",
+        tooltip=["time:N", "velocity:Q", "course:Q"],
+    )
+    .properties(height=380)
+)
 st.altair_chart(line, use_container_width=True)
 if st.button("Рассчитать все траектории"):
     predictions = predict(raw, bundle, threshold)
     st.dataframe(predictions, use_container_width=True)
-    st.download_button("Скачать предсказания", predictions.to_csv(index=False), "predictions.csv", "text/csv")
+    st.download_button(
+        "Скачать предсказания", predictions.to_csv(index=False), "predictions.csv", "text/csv"
+    )

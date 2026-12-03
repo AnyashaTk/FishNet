@@ -9,7 +9,9 @@ def test_health_without_model(tmp_path, monkeypatch):
     assert client.get("/health").json() == {"model_exists": False}
     response = client.post(
         "/predict",
-        json={"points": [{"ship": 1, "record": 1, "time": "00:00:00", "latitude": 0, "longitude": 0}]},
+        json={
+            "points": [{"ship": 1, "record": 1, "time": "00:00:00", "latitude": 0, "longitude": 0}]
+        },
     )
     assert response.status_code == 503
 

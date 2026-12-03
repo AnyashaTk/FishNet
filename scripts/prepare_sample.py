@@ -1,8 +1,8 @@
 """Sample complete trajectories; never sample individual rows."""
 
 import argparse
-from pathlib import Path
 import zipfile
+from pathlib import Path
 
 import pandas as pd
 
@@ -22,7 +22,12 @@ def main():
     if (groups["max"] != groups["min"]).any():
         raise ValueError("Mixed trajectory labels")
     pos, neg = groups[groups["max"] == 1], groups[groups["max"] == 0]
-    chosen = pd.concat([pos.sample(min(160, len(pos)), random_state=42), neg.sample(min(1600, len(neg)), random_state=42)])
+    chosen = pd.concat(
+        [
+            pos.sample(min(160, len(pos)), random_state=42),
+            neg.sample(min(1600, len(neg)), random_state=42),
+        ]
+    )
     sample = data.merge(chosen[keys], on=keys, how="inner")
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)

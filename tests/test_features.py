@@ -6,13 +6,25 @@ from fishnet.preprocessing import prepare_points
 
 
 def points():
-    return pd.DataFrame([
-        (1, 10, "00:00:10", 0., 1., 1., 2., 0),
-        (1, 10, "00:00:00", 0., 0., 359., 2., 0),
-        (1, 11, "00:00:00", 100., 100., 511., None, 1),
-        (2, 10, "00:00:00", -3., -4., 10., 4., 0),
-        (2, 10, "00:00:00", -3., -3., 10., 4., 0),
-    ], columns=["ship", "record", "time", "latitude", "longitude", "course", "velocity", "sure_tral"])
+    return pd.DataFrame(
+        [
+            (1, 10, "00:00:10", 0.0, 1.0, 1.0, 2.0, 0),
+            (1, 10, "00:00:00", 0.0, 0.0, 359.0, 2.0, 0),
+            (1, 11, "00:00:00", 100.0, 100.0, 511.0, None, 1),
+            (2, 10, "00:00:00", -3.0, -4.0, 10.0, 4.0, 0),
+            (2, 10, "00:00:00", -3.0, -3.0, 10.0, 4.0, 0),
+        ],
+        columns=[
+            "ship",
+            "record",
+            "time",
+            "latitude",
+            "longitude",
+            "course",
+            "velocity",
+            "sure_tral",
+        ],
+    )
 
 
 def test_sorted_and_grouped():

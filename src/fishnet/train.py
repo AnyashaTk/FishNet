@@ -8,14 +8,22 @@ from pathlib import Path
 import joblib
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import average_precision_score, confusion_matrix, f1_score, precision_score, recall_score
+from sklearn.metrics import (
+    average_precision_score,
+    confusion_matrix,
+    f1_score,
+    precision_score,
+    recall_score,
+)
 from sklearn.model_selection import GroupShuffleSplit
 
 from fishnet.features import FEATURES, extract_features
 from fishnet.preprocessing import TARGET
 
 
-def train(input_path, model_path, metrics_path, seed=42, test_size=0.25, threshold=0.5, n_estimators=100):
+def train(
+    input_path, model_path, metrics_path, seed=42, test_size=0.25, threshold=0.5, n_estimators=100
+):
     table = extract_features(pd.read_csv(input_path))
     if TARGET not in table:
         raise ValueError("Training data requires sure_tral")
@@ -26,22 +34,29 @@ def train(input_path, model_path, metrics_path, seed=42, test_size=0.25, thresho
             break
     else:
         raise ValueError("Cannot form ship-disjoint train/test splits with both classes")
-    model = RandomForestClassifier(n_estimators=n_estimators, random_state=seed, class_weight="balanced", n_jobs=-1)
+    model = RandomForestClassifier(
+        n_estimators=n_estimators, random_state=seed, class_weight="balanced", n_jobs=-1
+    )
     model.fit(table.iloc[tr][FEATURES], y.iloc[tr])
     scores = model.predict_proba(table.iloc[te][FEATURES])[:, list(model.classes_).index(1)]
     truth = y.iloc[te]
     pred = (scores >= threshold).astype(int)
     metrics = {
-        "train_groups": len(tr), "test_groups": len(te),
+        "train_groups": len(tr),
+        "test_groups": len(te),
         "train_ships": int(table.iloc[tr]["ship"].nunique()),
         "test_ships": int(table.iloc[te]["ship"].nunique()),
-        "test_positive_fraction": float(truth.mean()), "threshold": threshold,
+        "test_positive_fraction": float(truth.mean()),
+        "threshold": threshold,
         "precision": float(precision_score(truth, pred, zero_division=0)),
         "recall": float(recall_score(truth, pred, zero_division=0)),
         "f1": float(f1_score(truth, pred, zero_division=0)),
         "average_precision": float(average_precision_score(truth, scores)),
-        "confusion_matrix_tn_fp_fn_tp": confusion_matrix(truth, pred, labels=[0, 1]).ravel().tolist(),
-        "seed": seed, "n_estimators": n_estimators,
+        "confusion_matrix_tn_fp_fn_tp": confusion_matrix(truth, pred, labels=[0, 1])
+        .ravel()
+        .tolist(),
+        "seed": seed,
+        "n_estimators": n_estimators,
     }
     model_path, metrics_path = Path(model_path), Path(metrics_path)
     model_path.parent.mkdir(parents=True, exist_ok=True)
