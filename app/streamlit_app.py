@@ -29,10 +29,10 @@ if not path.exists():
 try:
     bundle = get_model(str(path), path.stat().st_mtime_ns)
     uploaded = st.file_uploader("CSV с траекториями", type=["csv"])
-    if uploaded is None and not Path("data/sample.csv").exists():
-        st.info("Загрузите CSV или положите data/sample.csv в папку data.")
+    if uploaded is None and not Path("data/sample_little.csv").exists():
+        st.info("Загрузите CSV или положите data/sample_little.csv в папку data.")
         st.stop()
-    raw = pd.read_csv(uploaded if uploaded is not None else "data/sample.csv")
+    raw = pd.read_csv(uploaded if uploaded is not None else "data/sample_little.csv")
     points = prepare_points(raw)
 except (ValueError, OSError, KeyError) as exc:
     st.error(str(exc))

@@ -68,7 +68,7 @@ def train(
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", default="data/sample.csv")
+    parser.add_argument("--input", default="data/sample_little.csv")
     parser.add_argument("--model", default="artifacts/model.joblib")
     parser.add_argument("--metrics", default="artifacts/metrics.json")
     parser.add_argument("--config", default="configs/baseline.toml")

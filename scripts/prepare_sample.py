@@ -10,7 +10,7 @@ import pandas as pd
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", help="a.csv or a zip containing a.csv")
-    parser.add_argument("--output", default="data/sample.csv")
+    parser.add_argument("--output", default="data/sample_little.csv")
     args = parser.parse_args()
     if zipfile.is_zipfile(args.input):
         with zipfile.ZipFile(args.input) as archive, archive.open("a.csv") as source:
